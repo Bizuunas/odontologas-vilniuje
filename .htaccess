@@ -1,0 +1,15 @@
+# Security headers (IV.lt / Apache)
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    # Referrer policy – limits data sent to external sites
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Basic XSS protection (legacy browsers)
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
